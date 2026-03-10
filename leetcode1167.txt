@@ -1,0 +1,33 @@
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
+int connectSticks(vector<int>& sticks) {
+    priority_queue<int, vector<int>, greater<int>> minHeap(sticks.begin(), sticks.end());
+    int cost = 0;
+
+    // TODO
+    // Lặp cho đến khi chỉ còn một que gỗ trong heap
+    while (minHeap.size() > 1) {
+        // Lấy hai que gỗ nhỏ nhất
+        int first = minHeap.top();
+        minHeap.pop();
+        int second = minHeap.top();
+        minHeap.pop();
+
+        // Nối hai que gỗ và tính chi phí
+        int newStick = first + second;
+        cost += newStick;
+
+        // Đưa que gỗ mới vào heap
+        minHeap.push(newStick);
+    }
+    return cost;
+}
+
+int main() {
+    vector<int> sticks = {2, 4, 3};
+    cout << "Minimum cost: " << connectSticks(sticks) << endl;
+    return 0;
+}
